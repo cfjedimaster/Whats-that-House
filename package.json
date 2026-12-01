@@ -1,0 +1,13 @@
+{
+  "name": "whats-that-house-for-sale",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find homes for sale right around your current location.",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/functions": "^3.1.0"
+  }
+}

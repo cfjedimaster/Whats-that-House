@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Spot a home for sale while walking or driving and see price and details right away.">
+  <title>What's That House?</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9.5 21v-6.5h5V21"></path>
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">What's That House?</h1>
+          <p class="brand-subtitle">Homes for sale right around you</p>
+        </div>
+      </div>
+
+      <button type="button" class="refresh-pill" data-role="header-refresh" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <path d="M21 3v6h-6"></path>
+        </svg>
+        <span>Refresh</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <div class="radius-bar">
+        <label for="radius-select" class="radius-label">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>Search radius</span>
+        </label>
+        <select id="radius-select" name="radius" class="radius-select" data-role="radius-select">
+          <option value="0.2" selected>0.2 mi</option>
+          <option value="0.4">0.4 mi</option>
+          <option value="0.6">0.6 mi</option>
+          <option value="0.8">0.8 mi</option>
+          <option value="1">1 mi</option>
+        </select>
+      </div>
+
+      <section class="hero-card" data-role="intro-panel">
+        <div class="hero-radar" aria-hidden="true">
+          <span class="radar-ring radar-ring-outer"></span>
+          <span class="radar-ring radar-ring-inner"></span>
+          <span class="radar-pin">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s7-5.6 7-11.5a7 7 0 1 0-14 0C5 15.4 12 21 12 21z"></path>
+              <circle cx="12" cy="9.5" r="2.5"></circle>
+            </svg>
+          </span>
+        </div>
+        <h2 class="hero-heading">See a for-sale sign?</h2>
+        <p class="hero-copy" data-role="hero-copy">
+          Check homes listed within 0.2 miles of your spot, ordered from closest to farthest.
+        </p>
+        <button type="button" class="primary-btn" data-role="locate-btn">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+            <circle cx="12" cy="12" r="7"></circle>
+          </svg>
+          <span>Find Homes Near Me</span>
+        </button>
+      </section>
+
+      <section class="status-banner" data-role="status-banner" role="status" aria-live="polite" hidden></section>
+
+      <section class="results-header" data-role="results-header" hidden>
+        <div class="results-meta">
+          <h2 class="results-count" data-role="results-count"></h2>
+          <p class="results-sub" data-role="results-sub"></p>
+        </div>
+      </section>
+
+      <section class="cards-container" data-role="cards-container" aria-label="Nearby homes for sale"></section>
+
+      <section class="empty-state" data-role="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 14l6 6M15 14l-6 6"></path>
+          </svg>
+        </div>
+        <h2 class="empty-title" data-role="empty-title">No homes found right here</h2>
+        <p class="empty-copy" data-role="empty-copy">
+          There aren't any active listings within 0.2 miles of your current spot.
+        </p>
+        <button type="button" class="secondary-btn" data-role="empty-retry-btn">Try Again</button>
+      </section>
+    </main>
+
+    <div class="floating-bar" data-role="floating-bar" hidden>
+      <button type="button" class="primary-btn floating-btn" data-role="floating-refresh-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+          <circle cx="12" cy="12" r="7"></circle>
+        </svg>
+        <span>Scan Here Again</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog class="home-dialog" data-role="home-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-sheet">
+      <div class="dialog-top-actions">
+        <span class="dialog-distance-chip" data-role="dialog-distance"></span>
+        <button type="button" class="dialog-close-btn" data-role="dialog-close" aria-label="Close home details">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-scroll-body" data-role="dialog-scroll-body">
+        <div class="gallery-wrap" data-role="gallery-wrap">
+          <div class="gallery-track" data-role="gallery-track"></div>
+          <button type="button" class="gallery-nav gallery-prev" data-role="gallery-prev" aria-label="Previous photo" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button type="button" class="gallery-nav gallery-next" data-role="gallery-next" aria-label="Next photo" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </button>
+          <span class="gallery-counter" data-role="gallery-counter" hidden></span>
+        </div>
+
+        <div class="dialog-content">
+          <div class="dialog-price-row">
+            <p class="dialog-price" data-role="dialog-price"></p>
+            <span class="dialog-badge" data-role="dialog-badge" hidden></span>
+          </div>
+
+          <h2 id="dialog-title" class="dialog-street" data-role="dialog-street"></h2>
+          <p class="dialog-cityline" data-role="dialog-cityline"></p>
+          <p class="dialog-reduction" data-role="dialog-reduction" hidden></p>
+
+          <dl class="stats-grid" data-role="dialog-stats"></dl>
+
+          <div class="details-section" data-role="dialog-details-section" hidden>
+            <h3 class="details-heading">Property Details</h3>
+            <dl class="details-list" data-role="dialog-details"></dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <a class="secondary-btn dialog-action-btn" data-role="dialog-maps-link" target="_blank" rel="noopener noreferrer" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"></path>
+            <path d="M9 3v15M15 6v15"></path>
+          </svg>
+          <span>Directions</span>
+        </a>
+        <a class="primary-btn dialog-action-btn" data-role="dialog-listing-link" target="_blank" rel="noopener noreferrer" hidden>
+          <span>View Full Listing</span>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
